@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pull MDNI 2026</title>
+  <meta name="description" content="Précommande du pull MDNI 2026." />
+  <style>
+    :root {
+      --bg: #0b0b0b;
+      --bg-soft: #121212;
+      --card: #151515;
+      --line: rgba(255,255,255,0.08);
+      --line-strong: rgba(255,255,255,0.14);
+      --text: #f3f0e9;
+      --muted: #c4bdb1;
+      --muted-2: #aaa294;
+      --accent: #8b1f1f;
+      --accent-2: #a92d2d;
+      --gold: #d1bea0;
+      --success: #1f8c61;
+      --danger: #b94a48;
+      --shadow: 0 14px 34px rgba(0,0,0,0.22);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --max: 1100px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(139,31,31,0.12), transparent 26%),
+        linear-gradient(180deg, #0a0a0a 0%, #0d0d0d 100%);
+      line-height: 1.5;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+
+    .container {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(10px);
+      background: rgba(11,11,11,0.82);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      min-height: 64px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.03);
+      flex-shrink: 0;
+    }
+
+    .brand-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.03);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-2);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      color: white;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+      box-shadow: 0 8px 20px rgba(139,31,31,0.18);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      border-color: rgba(255,255,255,0.10);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--line);
+    }
+
+    .btn[disabled] {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .hero {
+      padding: 22px 0 6px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.06fr 0.94fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .hero-copy,
+    .hero-visual {
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015));
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero-copy {
+      padding: 24px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 999px;
+      color: var(--gold);
+      background: rgba(255,255,255,0.02);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 14px 0 10px;
+      font-size: clamp(30px, 6vw, 48px);
+      line-height: 1;
+      letter-spacing: 0.01em;
+      font-weight: 800;
+    }
+
+    .hero-lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(15px, 2vw, 17px);
+      max-width: 58ch;
+    }
+
+    .deadline-inline {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      background: rgba(255,255,255,0.025);
+    }
+
+    .deadline-inline strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .deadline-inline span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .stat {
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.025);
+      border: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-size: clamp(18px, 3vw, 24px);
+      font-weight: 750;
+      line-height: 1.15;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .hero-note {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .hero-visual {
+      padding: 16px;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(255,255,255,0.05), transparent 24%),
+        linear-gradient(180deg, #111 0%, #0d0d0d 100%);
+    }
+
+    .carousel {
+      position: relative;
+      max-width: 390px;
+      margin: 0 auto;
+    }
+
+    .carousel-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: #111;
+    }
+
+    .carousel-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .carousel-slide.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .carousel-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .carousel-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.25);
+      transition: 0.2s ease;
+      cursor: pointer;
+      border: none;
+      padding: 0;
+    }
+
+    .dot.active {
+      width: 20px;
+      background: var(--gold);
+    }
+
+    section {
+      padding: 18px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(24px, 4vw, 32px);
+      line-height: 1.1;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      max-width: 64ch;
+      margin: 6px 0 0;
+      font-size: 14px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .gallery-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: #121212;
+      aspect-ratio: 1 / 1.02;
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-card:hover img {
+      transform: scale(1.015);
+    }
+
+    .gallery-label {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      z-index: 2;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: rgba(10,10,10,0.74);
+      border: 1px solid rgba(255,255,255,0.1);
+      font-weight: 600;
+      font-size: 11px;
+    }
+
+    .sizes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .size-card {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: #111;
+    }
+
+    .size-card img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      background: #fff;
+    }
+
+    .size-note {
+      padding: 12px 14px 14px;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .order-shell {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .card {
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015));
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card-body {
+      padding: 20px;
+    }
+
+    .grid-form {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field.full { grid-column: 1 / -1; }
+
+    label {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .input,
+    .select {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: #171717;
+      color: var(--text);
+      padding: 0 13px;
+      outline: none;
+      transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+    }
+
+    .select {
+      background-image:
+        linear-gradient(45deg, transparent 50%, #c4bdb1 50%),
+        linear-gradient(135deg, #c4bdb1 50%, transparent 50%);
+      background-position:
+        calc(100% - 20px) calc(50% - 3px),
+        calc(100% - 14px) calc(50% - 3px);
+      background-size: 6px 6px, 6px 6px;
+      background-repeat: no-repeat;
+      padding-right: 36px;
+    }
+
+    .select option {
+      background: #171717;
+      color: var(--text);
+    }
+
+    .input::placeholder { color: var(--muted-2); }
+
+    .input:focus,
+    .select:focus {
+      border-color: rgba(209,190,160,0.5);
+      box-shadow: 0 0 0 3px rgba(209,190,160,0.08);
+      background: #1a1a1a;
+    }
+
+    .checkbox {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.02);
+    }
+
+    .checkbox input {
+      margin-top: 4px;
+      transform: scale(1.12);
+    }
+
+    .checkbox span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .payment-choice {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .payment-option {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+      background: rgba(255,255,255,0.02);
+      cursor: pointer;
+    }
+
+    .payment-option input {
+      display: none;
+    }
+
+    .payment-option.active {
+      border-color: rgba(209,190,160,0.34);
+      background: rgba(255,255,255,0.04);
+    }
+
+    .payment-option strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .payment-option span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .embedded-payment {
+      margin-top: 14px;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      background: rgba(255,255,255,0.025);
+      overflow: hidden;
+      display: none;
+    }
+
+    .embedded-payment.show {
+      display: block;
+    }
+
+    .embedded-payment-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .embedded-payment-title {
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .embedded-payment-sub {
+      color: var(--muted);
+      font-size: 13px;
+      max-width: 60ch;
+    }
+
+    .embedded-payment-body {
+      padding: 16px;
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed rgba(255,255,255,0.08);
+    }
+
+    .detail-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .detail-key {
+      color: var(--muted);
+      font-size: 13px;
+      min-width: 90px;
+    }
+
+    .detail-value {
+      text-align: right;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .copy-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .multi-order-box {
+      display: grid;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      background: rgba(255,255,255,0.02);
+    }
+
+    .multi-order-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 110px auto;
+      gap: 10px;
+      align-items: end;
+    }
+
+    .multi-order-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .multi-order-total {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.03);
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .multi-order-total strong {
+      color: var(--text);
+      font-size: 16px;
+    }
+
+    .row-remove-btn {
+      min-height: 48px;
+      padding: 0 14px;
+    }
+
+    .payment-warning {
+      margin-top: 12px;
+      padding: 12px 13px;
+      border-left: 3px solid var(--accent-2);
+      border-radius: 8px;
+      background: rgba(169,45,45,0.08);
+      color: #f1dbdb;
+      font-size: 13px;
+    }
+
+    .payment-next-step {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px dashed rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.015);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .payment-next-step strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .payment-lock {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.02);
+    }
+
+    .payment-lock p {
+      margin: 0 0 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .payment-lock.done {
+      border-color: rgba(31,140,97,0.34);
+      background: rgba(31,140,97,0.08);
+    }
+
+    .payment-lock.done p {
+      color: #d7f6e8;
+    }
+
+    .submit-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .helper {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .helper.strong {
+      color: #f0dada;
+    }
+
+    .status {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 10px;
+      display: none;
+      font-size: 14px;
+    }
+
+    .status.show { display: block; }
+    .status.success {
+      background: rgba(35,162,109,0.12);
+      border: 1px solid rgba(35,162,109,0.28);
+      color: #d7f6e8;
+    }
+    .status.error {
+      background: rgba(229,57,53,0.10);
+      border: 1px solid rgba(229,57,53,0.25);
+      color: #f8d9d9;
+    }
+
+    .privacy-box {
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.025);
+    }
+
+    .privacy-box h3 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .privacy-box p {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .privacy-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .privacy-box a {
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .delivery-box {
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.025);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .delivery-box strong {
+      color: var(--text);
+    }
+
+    footer {
+      padding: 24px 0 44px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-box {
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.025);
+    }
+
+    .mobile-cta {
+      display: none;
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      z-index: 45;
+      padding: 8px;
+      border-radius: 14px;
+      background: rgba(10,10,10,0.88);
+      border: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.35);
+    }
+
+    .mobile-cta .btn { width: 100%; }
+
+    @media (max-width: 980px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .container {
+        width: min(var(--max), calc(100% - 20px));
+      }
+      .topbar-actions .pill {
+        display: none;
+      }
+      .hero-copy {
+        padding: 18px;
+      }
+      .hero-stats,
+      .sizes-grid,
+      .grid-form,
+      .payment-choice,
+      .multi-order-row {
+        grid-template-columns: 1fr;
+      }
+      .mobile-cta {
+        display: block;
+      }
+      body {
+        padding-bottom: 88px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">
+          <img src="images/logo-mdni.jpeg" alt="Logo MDNI">
+        </div>
+        <div>
+          <div class="brand-title">Pull MDNI 2026</div>
+          <div class="brand-sub">Précommande</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="pill">
+          <span class="pill-dot"></span>
+          Commandes jusqu’au jeudi 26 mars
+        </div>
+        <a href="#commander" class="btn btn-primary">Commander</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">MDNI 2026</div>
+          <h1>Pull MDNI 2026</h1>
+          <p class="hero-lead">
+            Précommande du pull du master. Les demandes restent ouvertes jusqu’au <strong>jeudi 26 mars</strong>.
+            On a besoin d’avoir les quantités rapidement pour lancer la commande au plus tôt et essayer de les avoir à temps pour Rouen pour les M2.
+          </p>
+<div class="hero-stats">
+            <div class="stat">
+              <div class="stat-label">Prix</div>
+              <div class="stat-value">25€</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Paiement</div>
+              <div class="stat-value" style="font-size:20px;">Virement ou liquide</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Tailles</div>
+              <div class="stat-value" style="font-size:20px;">Du S au 2XL</div>
+            </div>
+          </div>
+
+          <div class="hero-note" style="margin-top:12px;">
+            Mannequin : 1m83 · 74 kg · taille portée : L
+          </div>
+
+          <div class="hero-buttons">
+            <a href="#commander" class="btn btn-primary">Accéder au formulaire</a>
+            <a href="#tailles" class="btn btn-secondary">Voir les tailles</a>
+          </div>
+
+          <div class="hero-note">
+            Seules les informations utiles à l’organisation des commandes sont demandées.
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="carousel" aria-label="Visuels du pull MDNI 2026">
+            <div class="carousel-frame">
+              <div class="carousel-slide active"><img src="images/pull-1.jpeg" alt="Vue 1 du pull MDNI 2026"></div>
+              <div class="carousel-slide"><img src="images/pull-2.jpeg" alt="Vue 2 du pull MDNI 2026"></div>
+              <div class="carousel-slide"><img src="images/pull-3.jpeg" alt="Vue 3 du pull MDNI 2026"></div>
+              <div class="carousel-slide"><img src="images/pull-4.jpeg" alt="Vue 4 du pull MDNI 2026"></div>
+              <div class="carousel-slide"><img src="images/pull-5.jpeg" alt="Vue 5 du pull MDNI 2026"></div>
+              <div class="carousel-slide"><img src="images/pull-6.jpeg" alt="Vue 6 du pull MDNI 2026"></div>
+              <div class="carousel-slide"><img src="images/pull-7.jpeg" alt="Vue 7 du pull MDNI 2026"></div>
+              <div class="carousel-slide"><img src="images/pull-8.jpeg" alt="Vue 8 du pull MDNI 2026"></div>
+            </div>
+            <div class="carousel-controls">
+              <button class="carousel-btn" type="button" id="prevSlide" aria-label="Image précédente">‹</button>
+              <div class="carousel-dots" id="carouselDots"></div>
+              <button class="carousel-btn" type="button" id="nextSlide" aria-label="Image suivante">›</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="galerie">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Visuels</h2>
+            <p class="section-sub">Quelques vues du pull. Les visuels ci-dessous sont volontairement plus compacts.</p>
+          </div>
+        </div>
+
+        <div class="gallery-grid">
+          <article class="gallery-card">
+            <img src="images/pull-1.jpeg" alt="Vue 1 du pull MDNI">
+            <div class="gallery-label">Vue 1</div>
+          </article>
+          <article class="gallery-card">
+            <img src="images/pull-2.jpeg" alt="Vue 2 du pull MDNI">
+            <div class="gallery-label">Vue 2</div>
+          </article>
+          <article class="gallery-card">
+            <img src="images/pull-3.jpeg" alt="Vue 3 du pull MDNI">
+            <div class="gallery-label">Vue 3</div>
+          </article>
+          <article class="gallery-card">
+            <img src="images/pull-4.jpeg" alt="Vue 4 du pull MDNI">
+            <div class="gallery-label">Vue 4</div>
+          </article>
+          <article class="gallery-card">
+            <img src="images/pull-5.jpeg" alt="Vue 5 du pull MDNI">
+            <div class="gallery-label">Vue 5</div>
+          </article>
+          <article class="gallery-card">
+            <img src="images/pull-6.jpeg" alt="Vue 6 du pull MDNI">
+            <div class="gallery-label">Vue 6</div>
+          </article>
+          <article class="gallery-card">
+            <img src="images/pull-7.jpeg" alt="Vue 7 du pull MDNI">
+            <div class="gallery-label">Vue 7</div>
+          </article>
+          <article class="gallery-card">
+            <img src="images/pull-8.jpeg" alt="Vue 8 du pull MDNI">
+            <div class="gallery-label">Vue 8</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="tailles">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Guide des tailles</h2>
+            <p class="section-sub">Le plus simple est de comparer avec un hoodie que tu as déjà chez toi.</p>
+          </div>
+        </div>
+
+        <div class="sizes-grid">
+          <article class="size-card">
+            <img src="images/size-1.jpeg" alt="Guide des tailles 1">
+            <div class="size-note">Premier repère pour choisir la taille.</div>
+          </article>
+          <article class="size-card">
+            <img src="images/size-2.jpeg" alt="Guide des tailles 2">
+            <div class="size-note">Deuxième visuel pour vérifier avant validation.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="commander">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Commande</h2>
+            <p class="section-sub">
+              Tu peux commander un seul pull ou faire une commande groupée avec plusieurs tailles. Le paiement se fait ensuite dans le même espace.
+            </p>
+          </div>
+        </div>
+
+        <div class="order-shell">
+          <div class="card">
+            <div class="card-body">
+              <form id="orderForm" novalidate>
+                <div class="grid-form">
+                  <div class="field">
+                    <label for="firstName">Prénom</label>
+                    <input class="input" id="firstName" name="firstName" type="text" placeholder="Ton prénom" required />
+                  </div>
+
+                  <div class="field">
+                    <label for="lastName">Nom</label>
+                    <input class="input" id="lastName" name="lastName" type="text" placeholder="Ton nom" required />
+                  </div>
+
+                  <div class="field full">
+                    <label for="email">Mail</label>
+                    <input class="input" id="email" name="email" type="email" placeholder="prenom.nom@email.com" required />
+                  </div>
+
+                  <div class="field">
+                    <label for="orderMode">Type de commande</label>
+                    <select class="select" id="orderMode" name="orderMode" required>
+                      <option value="simple">Une seule taille</option>
+                      <option value="grouped">Commande groupée / plusieurs tailles</option>
+                    </select>
+                  </div>
+
+                  <div class="field" id="singleSizeField">
+                    <label for="size">Taille</label>
+                    <select class="select" id="size" name="size" required>
+                      <option value="">Choisir une taille</option>
+                      <option value="XS">XS</option>
+                      <option value="S">S</option>
+                      <option value="M">M</option>
+                      <option value="L">L</option>
+                      <option value="XL">XL</option>
+                      <option value="XXL">XXL</option>
+                    </select>
+                  </div>
+
+                  <div class="field full" id="multiSizesField" style="display:none;">
+                    <label>Tailles et quantités</label>
+                    <div class="multi-order-box">
+                      <div id="multiOrderRows"></div>
+                      <div class="multi-order-actions">
+                        <button type="button" class="btn btn-secondary" id="addOrderRowBtn">Ajouter une ligne</button>
+                      </div>
+                      <div class="multi-order-total">
+                        Total calculé automatiquement · <strong id="multiOrderTotal">0€</strong>
+                      </div>
+                    </div>
+                    <input type="hidden" id="multiSizes" name="multiSizes" />
+                  </div>
+
+                  <div class="field full">
+                    <label>Moyen de paiement</label>
+                    <div class="payment-choice" id="paymentChoice">
+                      <label class="payment-option active" data-value="virement">
+                        <input type="radio" name="paymentMethod" value="virement" checked>
+                        <strong>Virement</strong>
+                        <span>Le RIB vous a été transmis dans le mail ou le message contenant le lien du site.</span>
+                      </label>
+                      <label class="payment-option" data-value="liquide">
+                        <input type="radio" name="paymentMethod" value="liquide">
+                        <strong>Liquide</strong>
+                        <span>Écris à asso.mdni@proton.me ou contacte un membre de l’association sur WhatsApp pour t’organiser.</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="field full" id="transferNameField" style="display:none;">
+                    <label for="transferLabel">Nom utilisé pour le virement</label>
+                    <input class="input" id="transferLabel" name="transferLabel" type="text" placeholder="À remplir seulement si le nom du virement est différent" />
+                  </div>
+
+                  <div class="field full">
+                    <div class="embedded-payment show" id="embeddedPayment">
+                      <div class="embedded-payment-head">
+                        <div>
+                          <div class="embedded-payment-title" id="embeddedPaymentTitle">Paiement par virement</div>
+                          <div class="embedded-payment-sub" id="embeddedPaymentSub">
+                            Une fois tes informations remplies, fais le paiement puis confirme avec le bouton ci-dessous avant d’envoyer le formulaire.
+                          </div>
+                        </div>
+                        <div class="pill" id="inlineAmount">25€</div>
+                      </div>
+
+                      <div class="embedded-payment-body" id="paymentContent"></div>
+                    </div>
+                  </div>
+
+                  <div class="field full">
+                    <div class="privacy-box">
+                      <h3>Information sur l’utilisation de vos données</h3>
+                      <p>
+                        Les informations demandées dans ce formulaire sont utilisées uniquement pour gérer les précommandes du pull MDNI 2026,
+                        suivre les paiements, organiser la distribution et, si nécessaire, vous recontacter au sujet de votre commande.
+                      </p>
+                      <p>
+                        Les destinataires de ces données sont uniquement les membres de l’association MDNI chargés de l’organisation des commandes.
+                        Les données sont conservées pendant le temps nécessaire à la gestion de la commande et de la distribution.
+                      </p>
+                      <p>
+                        Conformément au RGPD et à la loi Informatique et Libertés, vous pouvez demander l’accès à vos données,
+                        leur rectification, leur effacement ou la limitation du traitement en écrivant à
+                        <a href="mailto:asso.mdni@proton.me">asso.mdni@proton.me</a>.
+                      </p>
+                      <p>
+                        Si vous estimez, après nous avoir contactés, que vos droits ne sont pas respectés,
+                        vous pouvez adresser une réclamation à la CNIL.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="field full">
+                    <div class="checkbox">
+                      <input id="privacy" name="privacy" type="checkbox" required />
+                      <span>
+                        J’ai lu l’information relative à la protection de mes données et j’accepte que ces données soient utilisées pour la gestion de ma commande.
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="submit-row">
+                  <button type="submit" class="btn btn-primary" id="submitBtn" disabled>Envoyer</button>
+                  <div class="helper strong" id="submitHelper">Complète d’abord le paiement ou sa confirmation pour pouvoir envoyer.</div>
+                </div>
+
+                <div id="statusBox" class="status"></div>
+              </form>
+            </div>
+          </div>
+
+          <div class="delivery-box">
+            <strong>Remise des pulls</strong><br><br>
+            Pour les M2, on essaiera de les avoir à temps pour Rouen.<br>
+            Pour les M1, on organisera une distribution sur le campus pendant les cours.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-box">
+        MDNI 2026 · Précommande du pull · Pour les M2, objectif si possible avant Rouen · Pour les M1, distribution sur le campus si les délais le permettent.
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-cta">
+    <a href="#commander" class="btn btn-primary">Commander · 25€</a>
+  </div>
+
+  <script>
+    const FORM_HANDLER = "google-apps-script";
+
+    const CONFIG = {
+      price: 25,
+      deadline: "2026-03-26T23:59:59+01:00",
+      iban: "FRXX XXXX XXXX XXXX XXXX XXXX XXX",
+      bic: "XXXXXXXXXXX",
+      accountHolder: "A REMPLACER",
+      googleAppsScriptUrl: "https://script.google.com/macros/s/AKfycbyuc-1ki5f8sGWVrvxe3AA75l82E3uzY5sjBRRSNYz3QKfUvAu4ql1sS0hqs8VKvwzn/exec",
+      formspreeUrl: "A_REMPLACER_PAR_TON_ENDPOINT_FORMSPREE",
+      supabaseUrl: "A_REMPLACER_PAR_TON_URL_SUPABASE",
+      supabaseAnonKey: "A_REMPLACER_PAR_TA_CLE_ANON"
+    };
+
+    const form = document.getElementById("orderForm");
+    const firstNameInput = document.getElementById("firstName");
+    const lastNameInput = document.getElementById("lastName");
+    const statusBox = document.getElementById("statusBox");
+    const submitBtn = document.getElementById("submitBtn");
+    const submitHelper = document.getElementById("submitHelper");
+    const copyReasonBtnId = "copyReasonBtn";
+    const embeddedPayment = document.getElementById("embeddedPayment");
+    const embeddedPaymentTitle = document.getElementById("embeddedPaymentTitle");
+    const embeddedPaymentSub = document.getElementById("embeddedPaymentSub");
+    const paymentContent = document.getElementById("paymentContent");
+    const transferNameField = document.getElementById("transferNameField");
+    const orderMode = document.getElementById("orderMode");
+    const singleSizeField = document.getElementById("singleSizeField");
+    const multiSizesField = document.getElementById("multiSizesField");
+    const sizeSelect = document.getElementById("size");
+    const multiSizesInput = document.getElementById("multiSizes");
+    const multiOrderRows = document.getElementById("multiOrderRows");
+    const addOrderRowBtn = document.getElementById("addOrderRowBtn");
+    const multiOrderTotal = document.getElementById("multiOrderTotal");
+    const paymentOptions = Array.from(document.querySelectorAll(".payment-option"));
+
+    let paymentConfirmed = false;
+
+    function normalizeText(str) {
+      return (str || "")
+        .trim()
+        .toUpperCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function buildTransferReason() {
+      const last = normalizeText(lastNameInput.value) || "NOM";
+      const first = normalizeText(firstNameInput.value) || "PRENOM";
+      return `${last} ${first} PULL MDNI`;
+    }
+
+    function getSelectedPaymentMethod() {
+      const checked = document.querySelector('input[name="paymentMethod"]:checked');
+      return checked ? checked.value : "virement";
+    }
+
+    function getOrderMode() {
+      return orderMode.value || "simple";
+    }
+
+    function getAvailableSizes() {
+      return ["S", "M", "L", "XL", "XXL"];
+    }
+
+    function buildSizeOptions(selected = "") {
+      return [`<option value="">Taille</option>`]
+        .concat(getAvailableSizes().map(size => `<option value="${size}" ${selected === size ? "selected" : ""}>${size}</option>`))
+        .join("");
+    }
+
+    function parseMultiOrderRows() {
+      const rows = Array.from(document.querySelectorAll(".multi-order-row"));
+      return rows
+        .map(row => {
+          const size = row.querySelector(".multi-size-select")?.value || "";
+          const quantity = parseInt(row.querySelector(".multi-qty-input")?.value || "0", 10);
+          return { size, quantity: Number.isNaN(quantity) ? 0 : quantity };
+        })
+        .filter(item => item.size && item.quantity > 0);
+    }
+
+    function getComputedAmountValue() {
+      const mode = getOrderMode();
+      if (mode === "grouped") {
+        return parseMultiOrderRows().reduce((sum, item) => sum + item.quantity * CONFIG.price, 0);
+      }
+      return sizeSelect.value ? CONFIG.price : CONFIG.price;
+    }
+
+    function getComputedAmount() {
+      const amount = getComputedAmountValue();
+      return amount + "€";
+    }
+
+    function syncMultiOrderHiddenInput() {
+      const rows = parseMultiOrderRows();
+      multiSizesInput.value = rows.map(item => `${item.quantity} ${item.size}`).join(", ");
+      multiOrderTotal.textContent = getComputedAmount();
+      if (getSelectedPaymentMethod() === "virement" || getSelectedPaymentMethod() === "liquide") {
+        renderPaymentContent();
+      }
+    }
+
+    function createMultiOrderRow(size = "", quantity = 1) {
+      const row = document.createElement("div");
+      row.className = "multi-order-row";
+      row.innerHTML = `
+        <div class="field">
+          <label>Taille</label>
+          <select class="select multi-size-select">${buildSizeOptions(size)}</select>
+        </div>
+        <div class="field">
+          <label>Quantité</label>
+          <input class="input multi-qty-input" type="number" min="1" step="1" value="${quantity}" />
+        </div>
+        <button type="button" class="btn btn-ghost row-remove-btn">Retirer</button>
+      `;
+
+      row.querySelector(".multi-size-select").addEventListener("change", syncMultiOrderHiddenInput);
+      row.querySelector(".multi-qty-input").addEventListener("input", syncMultiOrderHiddenInput);
+      row.querySelector(".row-remove-btn").addEventListener("click", () => {
+        row.remove();
+        if (!multiOrderRows.children.length) createMultiOrderRow();
+        syncMultiOrderHiddenInput();
+      });
+
+      multiOrderRows.appendChild(row);
+    }
+
+    function renderPaymentContent() {
+      const method = getSelectedPaymentMethod();
+      const amount = getComputedAmount();
+
+      if (method === "virement") {
+        transferNameField.style.display = "block";
+        embeddedPayment.classList.add("show");
+        embeddedPaymentTitle.textContent = "Paiement par virement";
+        embeddedPaymentSub.textContent = "Le RIB ne figure pas sur cette page. Il vous a été envoyé dans le mail ou le message contenant le lien du site. Une fois le virement fait, cliquez sur \"Virement effectué\".";
+        paymentContent.innerHTML = `
+          <div class="detail-row">
+            <div class="detail-key">Montant</div>
+            <div class="detail-value">${amount}</div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-key">Intitulé</div>
+            <div class="detail-value" id="transferReason">${buildTransferReason()}</div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-key">RIB</div>
+            <div class="detail-value">Envoyé dans le mail ou le message reçu avec ce lien</div>
+          </div>
+
+          <div class="copy-row">
+            <button class="btn btn-secondary" type="button" id="${copyReasonBtnId}">Copier l’intitulé</button>
+          </div>
+
+          <div class="payment-warning">
+            Le RIB n’est pas affiché publiquement sur cette page. Merci d’utiliser celui qui vous a été transmis avec le lien du site et d’indiquer correctement l’intitulé du virement.
+          </div>
+
+          <div class="payment-lock ${paymentConfirmed ? "done" : ""}" id="paymentLockBox">
+            <p>${paymentConfirmed ? "Étape de paiement confirmée. Il reste encore à envoyer la commande juste en dessous." : "Confirme simplement cette étape une fois le virement fait. L’envoi de la commande se fait ensuite avec le bouton \"Envoyer\" plus bas."}</p>
+            <button class="btn btn-secondary" type="button" id="confirmPaymentBtn">
+              ${paymentConfirmed ? "Virement confirmé" : "Confirmer le virement effectué"}
+            </button>
+          </div>
+
+          <div class="payment-next-step">
+            <strong>Étape suivante :</strong> après cette confirmation, termine avec le bouton <strong>Envoyer</strong> situé sous le formulaire.
+          </div>
+        `;
+      } else {
+        transferNameField.style.display = "none";
+        embeddedPayment.classList.add("show");
+        embeddedPaymentTitle.textContent = "Paiement en liquide";
+        embeddedPaymentSub.textContent = "Le formulaire reste bloqué tant que tu n’as pas confirmé avoir pris contact pour organiser le paiement en liquide.";
+        paymentContent.innerHTML = `
+          <div class="detail-row">
+            <div class="detail-key">Paiement</div>
+            <div class="detail-value">En liquide</div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-key">Montant</div>
+            <div class="detail-value">${amount}</div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-key">Organisation</div>
+            <div class="detail-value">Écrire à asso.mdni@proton.me ou contacter un membre de l’association sur WhatsApp</div>
+          </div>
+
+          <div class="payment-warning">
+            La commande ne sera validée qu’après paiement effectif. Merci de prendre contact par mail ou WhatsApp pour convenir de la remise en liquide.
+          </div>
+
+          <div class="payment-lock ${paymentConfirmed ? "done" : ""}" id="paymentLockBox">
+            <p>${paymentConfirmed ? "Étape de contact confirmée. Il reste encore à envoyer la commande juste en dessous." : "Confirme simplement cette étape une fois le contact pris. L’envoi de la commande se fait ensuite avec le bouton \"Envoyer\" plus bas."}</p>
+            <button class="btn btn-secondary" type="button" id="confirmPaymentBtn">
+              ${paymentConfirmed ? "Contact confirmé" : "Confirmer que j’ai pris contact"}
+            </button>
+          </div>
+
+          <div class="payment-next-step">
+            <strong>Étape suivante :</strong> après cette confirmation, termine avec le bouton <strong>Envoyer</strong> situé sous le formulaire.
+          </div>
+        `;
+      }
+
+      bindPaymentButtons();
+      updateSubmitState();
+    }
+
+    function bindPaymentButtons() {
+      const copyReasonBtn = document.getElementById(copyReasonBtnId);
+      const confirmPaymentBtn = document.getElementById("confirmPaymentBtn");
+      if (copyReasonBtn) {
+        copyReasonBtn.addEventListener("click", () => copyText(buildTransferReason(), copyReasonBtn, "Intitulé copié"));
+      }
+
+      if (confirmPaymentBtn) {
+        confirmPaymentBtn.addEventListener("click", () => {
+          paymentConfirmed = true;
+          renderPaymentContent();
+        });
+      }
+    }
+
+    async function copyText(text, button, successLabel) {
+      try {
+        await navigator.clipboard.writeText(text);
+        const old = button.textContent;
+        button.textContent = successLabel;
+        setTimeout(() => button.textContent = old, 1400);
+      } catch (e) {
+        alert("Copie impossible automatiquement. Copie manuelle nécessaire.");
+      }
+    }
+
+    function setPaymentMethod(value) {
+      paymentConfirmed = false;
+      paymentOptions.forEach(option => {
+        const input = option.querySelector("input");
+        const isActive = input.value === value;
+        input.checked = isActive;
+        option.classList.toggle("active", isActive);
+      });
+      renderPaymentContent();
+    }
+
+    paymentOptions.forEach(option => {
+      option.addEventListener("click", () => {
+        setPaymentMethod(option.dataset.value);
+      });
+    });
+
+    function updateOrderModeUI() {
+      const grouped = getOrderMode() === "grouped";
+      singleSizeField.style.display = grouped ? "none" : "flex";
+      multiSizesField.style.display = grouped ? "flex" : "none";
+      sizeSelect.required = !grouped;
+      multiSizesInput.required = grouped;
+
+      if (grouped && !multiOrderRows.children.length) {
+        createMultiOrderRow();
+      }
+
+      if (!grouped) {
+        multiSizesInput.value = "";
+      } else {
+        syncMultiOrderHiddenInput();
+      }
+
+      paymentConfirmed = false;
+      renderPaymentContent();
+    }
+
+    orderMode.addEventListener("change", updateOrderModeUI);
+
+    firstNameInput.addEventListener("input", () => {
+      if (getSelectedPaymentMethod() === "virement") renderPaymentContent();
+    });
+    lastNameInput.addEventListener("input", () => {
+      if (getSelectedPaymentMethod() === "virement") renderPaymentContent();
+    });
+    sizeSelect.addEventListener("change", () => {
+      paymentConfirmed = false;
+      renderPaymentContent();
+    });
+    addOrderRowBtn.addEventListener("click", () => {
+      createMultiOrderRow();
+      syncMultiOrderHiddenInput();
+    });
+
+    function updateSubmitState() {
+      const method = getSelectedPaymentMethod();
+      const canSubmit = paymentConfirmed;
+      submitBtn.disabled = !canSubmit;
+
+      if (method === "virement") {
+        submitHelper.textContent = canSubmit
+          ? "Dernière étape : clique maintenant sur \"Envoyer\" pour enregistrer la commande."
+          : "Étape 1 : confirme le virement dans le bloc ci-dessus. Étape 2 : clique sur \"Envoyer\".";
+      } else {
+        submitHelper.textContent = canSubmit
+          ? "Dernière étape : clique maintenant sur \"Envoyer\" pour enregistrer la commande."
+          : "Étape 1 : confirme le contact pour le paiement en liquide. Étape 2 : clique sur \"Envoyer\".";
+      }
+      submitHelper.classList.toggle("strong", !canSubmit);
+    }
+
+    function showStatus(type, message) {
+      statusBox.className = "status show " + type;
+      statusBox.textContent = message;
+    }
+
+    function hideStatus() {
+      statusBox.className = "status";
+      statusBox.textContent = "";
+    }
+
+    async function submitToGoogleAppsScript(data) {
+      const res = await fetch(CONFIG.googleAppsScriptUrl, {
+        method: "POST",
+        mode: "cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(data)
+      });
+      if (!res.ok) throw new Error("Erreur Google Apps Script");
+      return true;
+    }
+
+    async function submitToFormspree(data) {
+      const res = await fetch(CONFIG.formspreeUrl, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(data)
+      });
+      if (!res.ok) throw new Error("Erreur Formspree");
+      return true;
+    }
+
+    async function submitToSupabase(data) {
+      const res = await fetch(`${CONFIG.supabaseUrl}/rest/v1/pull_orders`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": CONFIG.supabaseAnonKey,
+          "Authorization": `Bearer ${CONFIG.supabaseAnonKey}`,
+          "Prefer": "return=minimal"
+        },
+        body: JSON.stringify(data)
+      });
+      if (!res.ok) throw new Error("Erreur Supabase");
+      return true;
+    }
+
+    function collectFormData() {
+      const fd = new FormData(form);
+      const orderModeValue = fd.get("orderMode") || "simple";
+      const paymentMethodValue = getSelectedPaymentMethod();
+      const computedAmount = getComputedAmountValue();
+
+      return {
+        first_name: fd.get("firstName")?.trim() || "",
+        last_name: fd.get("lastName")?.trim() || "",
+        email: fd.get("email")?.trim() || "",
+        order_mode: orderModeValue,
+        size: orderModeValue === "simple" ? (fd.get("size") || "") : "",
+        grouped_sizes: orderModeValue === "grouped" ? (fd.get("multiSizes")?.trim() || "") : "",
+        payment_method: paymentMethodValue,
+        transfer_label_name: fd.get("transferLabel")?.trim() || "",
+        payment_confirmed: paymentConfirmed,
+        privacy_accepted: !!fd.get("privacy"),
+        transfer_reason: buildTransferReason(),
+        price_eur: computedAmount,
+        created_at: new Date().toISOString()
+      };
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hideStatus();
+
+      if (!paymentConfirmed) {
+        updateSubmitState();
+        return;
+      }
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const data = collectFormData();
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Envoi en cours...";
+
+      try {
+        if (FORM_HANDLER === "google-apps-script") {
+          await submitToGoogleAppsScript(data);
+        } else if (FORM_HANDLER === "supabase") {
+          await submitToSupabase(data);
+        } else if (FORM_HANDLER === "formspree") {
+          await submitToFormspree(data);
+        } else {
+          throw new Error("Aucun handler configuré");
+        }
+
+        showStatus("success", "Formulaire envoyé. La commande sera validée après réception du paiement.");
+        form.reset();
+        paymentConfirmed = false;
+        setPaymentMethod("virement");
+        orderMode.value = "simple";
+        updateOrderModeUI();
+      } catch (err) {
+        console.error(err);
+        showStatus("error", "Impossible d’envoyer le formulaire pour le moment. Réessaie plus tard ou contacte le bureau.");
+      } finally {
+        submitBtn.textContent = "Envoyer";
+        updateSubmitState();
+      }
+    });
+
+    // Carousel
+    const slides = Array.from(document.querySelectorAll(".carousel-slide"));
+    const dotsWrap = document.getElementById("carouselDots");
+    const prevBtn = document.getElementById("prevSlide");
+    const nextBtn = document.getElementById("nextSlide");
+    let currentSlide = 0;
+    let autoPlay;
+
+    function renderDots() {
+      dotsWrap.innerHTML = "";
+      slides.forEach((_, index) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "dot" + (index === currentSlide ? " active" : "");
+        dot.setAttribute("aria-label", `Aller à l’image ${index + 1}`);
+        dot.addEventListener("click", () => {
+          goToSlide(index);
+          restartAutoPlay();
+        });
+        dotsWrap.appendChild(dot);
+      });
+    }
+
+    function goToSlide(index) {
+      slides[currentSlide].classList.remove("active");
+      currentSlide = (index + slides.length) % slides.length;
+      slides[currentSlide].classList.add("active");
+      renderDots();
+    }
+
+    function nextSlide() { goToSlide(currentSlide + 1); }
+    function prevSlide() { goToSlide(currentSlide - 1); }
+
+    function startAutoPlay() {
+      autoPlay = setInterval(nextSlide, 3500);
+    }
+
+    function restartAutoPlay() {
+      clearInterval(autoPlay);
+      startAutoPlay();
+    }
+
+    prevBtn.addEventListener("click", () => {
+      prevSlide();
+      restartAutoPlay();
+    });
+
+    nextBtn.addEventListener("click", () => {
+      nextSlide();
+      restartAutoPlay();
+    });
+
+    renderDots();
+    startAutoPlay();
+    createMultiOrderRow();
+    syncMultiOrderHiddenInput();
+    updateOrderModeUI();
+  </script>
+</body>
+</html>
