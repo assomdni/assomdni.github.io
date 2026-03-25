@@ -1462,7 +1462,7 @@
 
       try {
         await submitToGoogleAppsScript(data);
-        showStatus("success", "Formulaire envoyé. Si tout est bien configuré, la réponse a été enregistrée dans le Google Sheet.");
+        showStatus("success", "Formulaire envoyé.");
         form.reset();
         paymentConfirmed = false;
         setPaymentMethod("virement");
